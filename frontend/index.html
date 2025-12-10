@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Weather Forecast</h1>
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for a city..." 
+                        class="search-input"
+                    >
+                    <button id="searchBtn" class="search-btn">🔍</button>
+                    <button id="locationBtn" class="location-btn" title="Use current location">📍</button>
+                </div>
+                <div class="recent-cities" id="recentCities"></div>
+            </section>
+
+            <section id="alertsSection" class="alerts-section" style="display: none;">
+                <div class="alerts-container" id="alertsContainer"></div>
+            </section>
+
+            <section class="weather-main">
+                <div class="current-weather" id="currentWeather">
+                    <div class="loading">Loading weather data...</div>
+                </div>
+
+                <div class="weather-details" id="weatherDetails" style="display: none;">
+                    <div class="detail-item">
+                        <div class="detail-label">Feels Like</div>
+                        <div class="detail-value" id="feelsLike">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Humidity</div>
+                        <div class="detail-value" id="humidity">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Pressure</div>
+                        <div class="detail-value" id="pressure">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Wind Speed</div>
+                        <div class="detail-value" id="windSpeed">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Wind Direction</div>
+                        <div class="detail-value" id="windDirection">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Visibility</div>
+                        <div class="detail-value" id="visibility">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">UV Index</div>
+                        <div class="detail-value" id="uvIndex">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Sunrise</div>
+                        <div class="detail-value" id="sunrise">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Sunset</div>
+                        <div class="detail-value" id="sunset">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Rain Probability</div>
+                        <div class="detail-value" id="rainProb">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Cloud Coverage</div>
+                        <div class="detail-value" id="clouds">-</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast-section" id="forecastSection" style="display: none;">
+                <div class="forecast-header">
+                    <h2>Forecast</h2>
+                    <div class="forecast-tabs">
+                        <button class="forecast-tab active" data-tab="hourly">Hourly</button>
+                        <button class="forecast-tab" data-tab="daily">7-Day</button>
+                    </div>
+                </div>
+
+                <div class="hourly-forecast" id="hourlyForecast" style="display: grid;"></div>
+                <div class="daily-forecast" id="dailyForecast" style="display: none;"></div>
+            </section>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </main>
+
+        <footer class="footer">
+            <p>Weather data powered by OpenWeatherMap API | Last updated: <span id="lastUpdate">-</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
